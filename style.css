@@ -42,12 +42,12 @@
 }
 
 html {
-  font-size: 18px;
+  font-size: 21px;
 }
 
 body {
   font-family: var(--font-family);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.65;
