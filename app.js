@@ -597,7 +597,7 @@ const state = {
     mapPlusCodeUrl: null,
     error: null
   },
-  version: '1.33.0'
+  version: '1.34.0'
 };
 
 
@@ -1306,6 +1306,7 @@ function bindSubServiceCall(elementId, configKey) {
     const num = (state.config && state.config.isTestMode) 
       ? state.config.testPhoneNumber 
       : (state.config?.realPhoneNumbers?.[configKey] || '110');
-    window.location.href = `tel:${num}`;
+    const encodedNum = String(num).replace(/#/g, '%23');
+    window.location.href = `tel:${encodedNum}`;
   });
 }
