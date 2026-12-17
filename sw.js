@@ -1,4 +1,4 @@
-const CACHE_NAME = 'otasuke-app-v35';
+const CACHE_NAME = 'otasuke-app-v36';
 const ASSETS = [
   './',
   './index.html',
