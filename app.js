@@ -282,6 +282,7 @@ const I18N_TEXTS = {
     linkNightWalkDesc: "夕方から夜間にかけて出歩く際の安全上の注意点を確認できます（YouTube動画）。",
     linkNightWalkVideo1Text: "注意喚起動画①（YouTube）",
     linkNightWalkVideo2Text: "注意喚起動画②（YouTube）",
+    hashDialNotice: "※Rakuten Link 等の通話アプリでは「#」が消える場合があります。その際は標準の電話アプリから「#」を付けて発信してください。",
     linkBedShelterTitle: "防災ベッド・耐震シェルター",
     linkBedShelterDesc: "地震で天井が崩落しても命を守る「防災ベッド」や「耐震シェルター」があります。寝室に設置することで、就寝中の地震から身を守る効果が期待できます。",
     linkBedShelterSearchText: "「防災 ベッド シェルター」を検索 ↗",
@@ -487,6 +488,7 @@ const I18N_TEXTS = {
     linkNightWalkDesc: "Watch safety precautions for walking outdoors from evening through night (YouTube videos).",
     linkNightWalkVideo1Text: "Safety Video 1 (YouTube)",
     linkNightWalkVideo2Text: "Safety Video 2 (YouTube)",
+    hashDialNotice: "*Some calling apps (e.g., Rakuten Link) may drop the \"#\" symbol. If this happens, please dial with \"#\" using your phone's default calling app.",
     eduTitleProhibitSign: "🚫 Watch Out for Signs with 「禁止」 (Prohibited)!",
     eduBodyProhibitSign: "「禁止」 (KINSHI) means \"PROHIBITED / DO NOT DO\".\n• 「遊泳禁止」 (Yūei Kinshi) = NO SWIMMING (Severe drowning hazard!)\n• 「立入禁止」 (Tachiiri Kinshi) = NO ENTRY / KEEP OUT (Risk of falls or fatal injury)\nIf you see this red symbol or sign, it means the area is extremely dangerous. Do not enter, and leave immediately to a safe place."
   }
@@ -597,7 +599,7 @@ const state = {
     mapPlusCodeUrl: null,
     error: null
   },
-  version: '1.34.0'
+  version: '1.35.0'
 };
 
 
