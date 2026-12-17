@@ -1,0 +1,43 @@
+{
+  "isTestMode": false,
+  "testPhoneNumber": "000-0000-0000",
+  "realPhoneNumbers": {
+    "sea": "118",
+    "police": "110",
+    "fire": "119",
+    "ambulance_advice": "#7119",
+    "child_medical_advice": "#8000",
+    "police_advice": "#9110",
+    "child_protection": "189",
+    "consumer_hotline": "188",
+    "mental_health": "0570-783-556",
+    "living_support": "0120-279-338"
+  },
+  "preventionLinks": [
+    {
+      "title_ja": "うみ・かわに いくまえの ライフジャケット・うみの あんぜん（かいじょうほうあんちょう）",
+      "title_en": "Water Safety & Life Jacket Guide (Japan Coast Guard)",
+      "url": "https://www6.kaiho.mlit.go.jp/watersafety/"
+    },
+    {
+      "title_ja": "うみの おそろしい ながれ（りがんりゅう）から にげる ほうほう",
+      "title_en": "Rip Current Safety Guide (Japan Coast Guard)",
+      "url": "https://www6.kaiho.mlit.go.jp/watersafety/swimming/02_attention/index.html"
+    },
+    {
+      "title_ja": "やまの あんぜん・とざんとどけ・バックカントリーの ちゅうい（けいさつちょう）",
+      "title_en": "Mountain & Backcountry Safety Guide (National Police Agency)",
+      "url": "https://www.npa.go.jp/publications/statistics/safetylife/sounan.html"
+    },
+    {
+      "title_ja": "生活・経済・こころの そうだん（厚生労働省・よりそいホットライン等）",
+      "title_en": "Life & Living Support Consultation (MHLW / Yorisoi Hotline)",
+      "url": "https://www.mhlw.go.jp/mamorouyokokoro/"
+    },
+    {
+      "title_ja": "とうきょうぼうさい（おうちの そなえ）",
+      "title_en": "Tokyo Disaster Prevention Guide",
+      "url": "https://www.bousai.metro.tokyo.lg.jp/bousai/1000026/index.html"
+    }
+  ]
+}

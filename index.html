@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="きんきゅう時の たすけを よぶ アプリ (Emergency Assist App Japan)">
+  <title>おたすけアプリ α版 - Emergency Assist Japan Alpha</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#d93838">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(self)">
+</head>
+<body>
+  <!-- アクセシビリティ・ヘッダーバー -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title" id="appTitle">
+        <span class="icon-sos">🆘</span>
+        <span id="titleText">おたすけ アプリ α版</span>
+      </h1>
+      <div class="header-controls">
+        <button type="button" id="shareAppBtn" class="control-btn" aria-label="Share App">
+          🔗 <span id="shareBtnText">シェア</span>
+        </button>
+        <button type="button" id="langToggleBtn" class="control-btn" aria-label="Language Switch">
+          🌐 <span id="langBtnText">English</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- テストモード警告バナー -->
+    <div id="testModeBanner" class="test-banner hidden">
+      ⚠️ <span id="testBannerText">てすと もーど（ダミー でんわばんごう）</span>
+    </div>
+  </header>
+
+  <!-- やさしいひらがな案内＆免責事項＆事前登録バナー -->
+  <aside class="notice-container">
+    <!-- こども・やさしい表記の案内 -->
+    <div class="hiragana-notice-card">
+      ℹ️ <span id="hiraganaNoticeText">こどもを ふくめて だれにでも つかいやすく するために ひらがなで ひょうき しています。</span>
+    </div>
+
+    <div class="disclaimer-card" id="disclaimerBox">
+      <div class="disclaimer-header">
+        <span class="warning-icon">⚠️</span>
+        <strong id="disclaimerTitle">【だいじな おしらせ / Notice】</strong>
+      </div>
+      <p id="disclaimerText">
+        このアプリは たすけを よぶための どうぐです。ぜったいに たすかることを やくそくするものでは ありません。いのちが あぶないときは、アプリより さきに まわりの人に たすけを もとめたり、でんわを してください。
+      </p>
+      <p id="prankCallNotice" class="prank-call-notice">きんきゅう でんわは、本当に たすけが ひつような ときに つかってください。いたずらや うその でんわは、たすけを まっている人の めいわくに なります。でんわを かけた人が だれかは、しらべることが できます。いたずらや うその でんわは、つみになる ことが あります。</p>
+    </div>
+  </aside>
+
+  <!-- メインコンテンツ領域 -->
+  <main id="mainContainer" class="main-container">
+
+    <!-- ========== 画面1: トップ（きんきゅう ボタン選択） ========== -->
+    <section id="viewHome" class="view-section">
+      <div class="section-title-box">
+        <h2 id="homeHeading">なにが おきましたか？</h2>
+        <p class="sub-lead" id="homeSubLead">ボタンを おして たすけを よぼう</p>
+      </div>
+
+      <!-- 相談・ダイヤルサブグループ (緊急ダイヤルパンク防止のため最上部に配置) -->
+      <div class="sub-services-container">
+        <h3 id="subServicesHeading" class="sub-heading">まようとき・そうだん ダイヤル</h3>
+        <div class="sub-services-grid">
+          
+          <button type="button" class="sub-card" id="btnSub8000">
+            <span class="sub-icon">👶</span>
+            <div class="sub-text">
+              <strong id="labelSub8000">こどもの いりょう・きゅうきゅう そうだん</strong>
+              <small id="tagSub8000">でんわ: #8000</small>
+            </div>
+          </button>
+
+          <button type="button" class="sub-card" id="btnSub7119">
+            <span class="sub-icon">🚑</span>
+            <div class="sub-text">
+              <strong id="labelSub7119">きゅうきゅうしゃに のるか まようとき</strong>
+              <small id="tagSub7119">でんわ: #7119</small>
+            </div>
+          </button>
+
+          <button type="button" class="sub-card" id="btnSub9110">
+            <span class="sub-icon">👮</span>
+            <div class="sub-text">
+              <strong id="labelSub9110">けいさつへの そうだん</strong>
+              <small id="tagSub9110">でんわ: #9110</small>
+            </div>
+          </button>
+
+          <button type="button" class="sub-card" id="btnSub188">
+            <span class="sub-icon">🛒</span>
+            <div class="sub-text">
+              <strong id="labelSub188">さぎ・あくとくしょうほう の そうだん</strong>
+              <small id="tagSub188">でんわ: 188 (しょうひしゃホットライン)</small>
+              <span id="tagSub188Advice" class="sub-card-advice">ふりこんだら、ぎんこうと けいさつへ すぐ れんらく</span>
+            </div>
+          </button>
+
+          <button type="button" class="sub-card" id="btnSub189">
+            <span class="sub-icon">👶</span>
+            <div class="sub-text">
+              <strong id="labelSub189">こどもの つらさ・ぎゃくたい</strong>
+              <small id="tagSub189">でんわ: 189</small>
+            </div>
+          </button>
+
+          <button type="button" class="sub-card" id="btnSubMental">
+            <span class="sub-icon">💚</span>
+            <div class="sub-text">
+              <strong id="labelSubMental">こころの そうだん（いのちの でんわ）</strong>
+              <small id="tagSubMental">でんわ: 0120-783-556（まいにち 16:00-21:00）</small>
+              <span id="tagSubMentalAdvice" class="sub-card-advice">IPでんわ: 03-6634-7830 / ほかの そうだんさきは 下をみてね</span>
+            </div>
+          </button>
+
+          <button type="button" class="sub-card" id="btnSubLiving">
+            <span class="sub-icon">🤝</span>
+            <div class="sub-text">
+              <strong id="labelSubLiving">せいかつ・おかね・お困りごとの そうだん</strong>
+              <small id="tagSubLiving">でんわ: 0120-279-338 (よりそいホットライン)</small>
+            </div>
+          </button>
+
+          <button type="button" class="sub-card sub-card-highlight" id="btnSubSafetyLinks">
+            <span class="sub-icon">🔗</span>
+            <div class="sub-text">
+              <strong id="labelSubSafetyLinks">お役立ち あんぜん リンク集</strong>
+              <small id="tagSubSafetyLinks">かいじょうほあんちょう・けいさつ・ぼうさい</small>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- メインの緊急ボタン一覧 (大きなCUD高コントラストボタン) -->
+      <div class="emergency-grid">
+        
+        <!-- うみ（海上保安庁 118） -->
+        <button type="button" class="emergency-card card-sea" data-category="sea" id="btnCategorySea">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" class="svg-icon"><path fill="currentColor" d="M32 4L12 28h12v16h16V28h12L32 4zM8 52c4 0 6-2 10-2s6 2 10 2 6-2 10-2 6 2 10 2 6-2 10-2v4c-4 0-6 2-10 2s-6-2-10-2-6 2-10 2-6-2-10-2v-4z"/></svg>
+          </div>
+          <div class="card-text">
+            <span class="primary-label" id="labelSea">うみで ながされた</span>
+            <span class="phone-tag" id="tagSea">でんわ: 118</span>
+          </div>
+        </button>
+
+        <!-- かわ・いけ（消防・水難救助 119） -->
+        <button type="button" class="emergency-card card-river" data-category="river" id="btnCategoryRiver">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" class="svg-icon"><path fill="currentColor" d="M12 20c6 0 6 4 12 4s6-4 12-4 6 4 12 4 6-4 12-4v6c-6 0-6 4-12 4s-6-4-12-4-6 4-12 4-6-4-12-4v-6zm0 16c6 0 6 4 12 4s6-4 12-4 6 4 12 4 6-4 12-4v6c-6 0-6 4-12 4s-6-4-12-4-6 4-12 4-6-4-12-4v-6z"/></svg>
+          </div>
+          <div class="card-text">
+            <span class="primary-label" id="labelRiver">かわ・いけで ながされた</span>
+            <span class="phone-tag" id="tagRiver">でんわ: 119</span>
+          </div>
+        </button>
+
+        <!-- しょうぼう（かじ） -->
+        <button type="button" class="emergency-card card-fire" data-category="fire" id="btnCategoryFire">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" class="svg-icon"><path fill="currentColor" d="M32 4c-4 12-16 16-16 28 0 8.8 7.2 16 16 16s16-7.2 16-16c0-12-12-16-16-28zm0 36c-4.4 0-8-3.6-8-8 0-4 4-6 8-12 4 6 8 8 8 12 0 4.4-3.6 8-8 8z"/></svg>
+          </div>
+          <div class="card-text">
+            <span class="primary-label" id="labelFire">しょうぼう（かじ）</span>
+            <span class="phone-tag" id="tagFire">でんわ: 119</span>
+          </div>
+        </button>
+
+        <!-- しょうぼう（けが・びょうき） -->
+        <button type="button" class="emergency-card card-injury" data-category="injury" id="btnCategoryInjury">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" class="svg-icon"><path fill="currentColor" d="M32 6C18.7 6 8 16.7 8 30c0 13.3 10.7 24 24 24s24-10.7 24-24C56 16.7 45.3 6 32 6zm12 27H35v9h-6v-9h-9v-6h9v-9h6v9h9v6z"/></svg>
+          </div>
+          <div class="card-text">
+            <span class="primary-label" id="labelInjury">しょうぼう（けが・びょうき）</span>
+            <span class="phone-tag" id="tagInjury">でんわ: 119</span>
+          </div>
+        </button>
+
+        <!-- けいさつ（じけん） -->
+        <button type="button" class="emergency-card card-police" data-category="incident" id="btnCategoryIncident">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" class="svg-icon"><path fill="currentColor" d="M32 6L8 16v18c0 14.4 10.2 27.8 24 32 13.8-4.2 24-17.6 24-32V16L32 6zm0 12a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/></svg>
+          </div>
+          <div class="card-text">
+            <span class="primary-label" id="labelIncident">けいさつ（じけん）</span>
+            <span class="phone-tag" id="tagIncident">でんわ: 110</span>
+          </div>
+        </button>
+
+        <!-- けいさつ（じこ） -->
+        <button type="button" class="emergency-card card-accident" data-category="accident" id="btnCategoryAccident">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" class="svg-icon"><path fill="currentColor" d="M32 6L8 16v18c0 14.4 10.2 27.8 24 32 13.8-4.2 24-17.6 24-32V16L32 6zm0 12a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/></svg>
+          </div>
+          <div class="card-text">
+            <span class="primary-label" id="labelAccident">けいさつ（じこ）</span>
+            <span class="phone-tag" id="tagAccident">でんわ: 110</span>
+          </div>
+        </button>
+
+        <!-- やま・のがい -->
+        <button type="button" class="emergency-card card-mountain" data-category="mountain" id="btnCategoryMountain">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" class="svg-icon"><path fill="currentColor" d="M28 12L4 52h56L44 28 36 40l-8-28z"/></svg>
+          </div>
+          <div class="card-text">
+            <span class="primary-label" id="labelMountain">やま・そとで まよった</span>
+            <span class="phone-tag" id="tagMountain">でんわ: 110 / 119</span>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- 事前準備・水辺＆山の安全（平時教育コンテンツ） -->
+      <section class="safety-education-section">
+        <h3 id="safetyEduHeading" class="sub-heading">🌊 うみ・かわに いくまえの だいじな じゅんび</h3>
+        <div class="edu-card-grid">
+          <div class="edu-card edu-card--urgent">
+            <div class="edu-icon">🦺</div>
+            <strong id="eduTitle2">⚠️ ライフジャケットは かならず つけよう！</strong>
+            <p class="edu-card-must-badge">必須 / MUST WEAR</p>
+              <p id="eduBody2" class="edu-bullets edu-body-multiline">みずべに ちかづくときは、ライフジャケットを かならず つけてください！<br>・「さくらマーク（Type A）」の ついた、チョッキがたを えらぼう。<br>・うみで みつけやすい、きいろや オレンジなどの めだつ いろを えらぼう。<br>・おとなも こどもも、からだに あった サイズを えらぼう。こどもは こども用サイズを えらぼう。<br>・せつめいしょを よんで、ただしい つけかたを しよう。<br>・めだつ いろだと、うみや かわで たすける ひとから みつけてもらいやすく なります。</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🌡️</div>
+            <strong id="eduTitleColdWater">みずの なかで からだを ひやさない</strong>
+            <p id="eduBodyColdWater" class="edu-body-multiline">みずの なかでは、りくより からだの ねつが はやく うばわれます。さむい きせつや つめたい みずでは、ひつように おうじて ウェットスーツや ドライスーツを ただしく きて、ていたいおんしょうを よぼうしよう。</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">📱</div>
+            <strong id="eduTitle1">スマホの ぼうすい</strong>
+            <p id="eduBody1">スマホはストラップつきのぼうすいケースにいれよう！</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">📡</div>
+            <strong id="eduTitleRadarFloat">レーダーシグナルフロート</strong>
+            <p id="eduBodyRadarFloat">レーダーシグナルフロートという せいひんも あります。みずの うえで みつけてもらいやすくする ための どうぐです。つかいかたや せいのうを かくにんして、ひつようなら まえもって そなえておこう。</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🪞</div>
+            <strong id="eduTitleRescueMirror">レスキューミラー</strong>
+            <p id="eduBodyRescueMirror">レスキューミラーという どうぐも あります。たいようの ひかりを はんしゃさせて、たすける ひとに ばしょを しらせる ために つかいます。つかいかたを れんしゅうして、ひつようなら まえもって そなえておこう。</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🏊</div>
+            <strong id="eduTitle3">ながされる波（りがんりゅう）</strong>
+            <p id="eduBody3" class="edu-body-multiline">おきに ながされたら、きしと へいこう（よこ）に およいで にげよう！</p>
+            <a id="eduLink3" class="edu-more-link" href="https://www6.kaiho.mlit.go.jp/watersafety/swimming/02_attention/index.html" target="_blank" rel="noopener noreferrer">りがんりゅうを くわしく しる（海上保安庁）</a>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">👖</div>
+            <strong id="eduTitleClothingFloat">ズボンで つくる かんたんな うきわ</strong>
+            <p id="eduBodyClothingFloat" class="edu-body-multiline">おぼれそうな とき、ズボンに くうきを いれて、うく ちからを たすける ほうほうが あります。ただし、かんたんな ほうほうで、ライフジャケットの かわりには なりません。</p>
+            <a id="eduLinkClothingVideo" class="edu-more-link" href="https://youtu.be/oNTSoKg6xHM" target="_blank" rel="noopener noreferrer">どうがで ほうほうを みる（えいご）</a>
+            <a id="eduLinkClothing" class="edu-more-link" href="https://www.keishicho.metro.tokyo.lg.jp/kurashi/saigai/yakudachi/others/1014642881531789312.html" target="_blank" rel="noopener noreferrer">もじで ほうほうを みる（警視庁）</a>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🌧️</div>
+            <strong id="eduTitle4">たいふう・おおあめの とき</strong>
+            <p id="eduBody4">たいふうや おおあめの ときは、きけん！ ぜったいに かわや うみを 見にいかない！</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">👥</div>
+            <strong id="eduTitle5">１ひとりで いかない</strong>
+            <p id="eduBody5">うみや かわ、やまへは １ひとりで いかず、かぞくに 「どこへ いくか」を つたえておこう！</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🚫</div>
+            <strong id="eduTitle6">たちいりきんしを まもる</strong>
+            <p id="eduBody6" class="edu-body-multiline">「はいってはいけない」ばしょや きけんな ばしょには ぜったい はいらない！</p>
+            <a id="eduLink6" class="edu-more-link" href="https://www.mlit.go.jp/sogoseisaku/barrierfree/sosei_barrierfree_tk_000145.html" target="_blank" rel="noopener noreferrer">たちいりきんしの ひょうしきを みる（国土交通省）</a>
+          </div>
+          <div class="edu-card edu-card--urgent">
+            <div class="edu-icon">⚠️</div>
+            <strong id="eduTitleProhibitSign">🚫 「禁止」のかんばんに ちゅうい！</strong>
+            <div style="text-align: center; margin: 8px 0;">
+              <span class="kanji-prohibit-badge">禁 止</span>
+              <div style="font-size: 0.85rem; color: #fca5a5; font-weight: bold; margin-top: 4px;">きんし / KINSHI = FORBIDDEN</div>
+            </div>
+            <p id="eduBodyProhibitSign" class="edu-body-multiline">「禁止（きんし）」は「してはいけない（あぶないから ダメ）」という いみです。<br>・「遊泳禁止（ゆうえいきんし）」＝ およいでは いけない！ おぼれる きけんが おおきい<br>・「立入禁止（たちいりきんし）」＝ はいっては いけない！ おちたり、おおけがをする きけんが おおきい<br>この かんばんを みたら、そこは とても あぶない ばしょです。ぜったいに ちかづかず、あんぜんな ばしょへ すぐに にげてください。</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🚗</div>
+            <strong id="eduTitleCarFlood">水がたまった道・くるまの水没注意</strong>
+            <p id="eduBodyCarFlood" class="edu-body-multiline">・水がたまった道路（アンダーパスなど）に 車で 入らない！ 水をすいこんで エンジンが こわれ、車が 動かなくなります。<br>・水が ふえると 水の力で ドアが 開かなくなり、車の中に とじこめられて 命を おとす きけんが あります。<br>・もし 水に つかりはじめたら、でんきが 動くうちに すぐ 窓を あけて にげよう！ ドアが 開かないときは、まどを わる ハンマーを つかうか、水が 車の中に入って 外と同じくらいに なると ドアが 開くことが あります。</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🏠</div>
+            <strong id="eduTitleRelocationQuake">あぶない場所からの引越し・家のほきょう</strong>
+            <p id="eduBodyRelocationQuake" class="edu-body-multiline">・土砂崩れ（がけくずれ）や 津波（つなみ）、水が あふれる きけんが ある場所（ハザードマップの あぶない場所）からは、命を まもるために なるべく あんぜんな場所へ 引っ越す（住みかえる）ことが とても 大切です。<br>・住んでいる 家が 地震で たおれないよう、市役所や 町役場の「家の たいしんほきょうの ほじょきん」を 調べて つかいましょう。</p>
+            <a id="eduLinkHazardSearch" class="edu-more-link" href="https://www.google.com/search?q=%E3%83%8F%E3%82%B6%E3%83%BC%E3%83%89%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener noreferrer">「ハザードマップ」を検索する ↗</a>
+          </div>
+        </div>
+
+        <h3 id="safetyEduMountainHeading" class="sub-heading" style="margin-top: 20px;">⛰️ やまや スキーに いくまえの だいじな じゅんび</h3>
+        <div class="edu-card-grid">
+          <div class="edu-card">
+            <div class="edu-icon">🐻</div>
+            <strong id="eduTitleMtn5">くま たいさく（クマに ちゅうい）</strong>
+            <p id="eduBodyMtn5">クマがいるので むやみに やまに入らない！「クマすず」や「スプレー」を もとう！</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">📄</div>
+            <strong id="eduTitleMtn1">とざん とどけ（やまの けいかく）</strong>
+            <p id="eduBodyMtn1">「とざんとどけ」を かぞくや ポストに かならず だしておこう！ とざんようの アプリを つかって、やまの けいかくを つくり、とざんとどけを だすのも おすすめです。</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🔋</div>
+            <strong id="eduTitleMtn2">バッテリー・コード・ライト</strong>
+            <p id="eduBodyMtn2">スマホの よびバッテリー、じゅうでんコード、ライトを もっていこう！</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🌧️</div>
+            <strong id="eduTitleMtn7">じしん・あめの あと（やまくずれ）</strong>
+            <p id="eduBodyMtn7">じしんや おおあめの あとは、やまくずれ・がけくずれの きけん！ やまに ちかづかない！</p>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">⛷️</div>
+            <strong id="eduTitleMtn8">バックカントリーは じゅんびを して あんぜんに</strong>
+            <p id="eduBodyMtn8" class="edu-body-multiline">・バックカントリーは、スキー場の コースの そとで、なだれや 木に ぶつかる、道に まようなどの きけんが あります。<br>・スキー場が 「はいってはいけない」と きめている ばしょには、ぜったいに はいらないでください。<br>・はいるときは、お天気や なだれの じょうほうを かくにんし、冬山の そうびや なかまと いっしょに 行動しましょう。天気が わるくなったら、すぐに 山から おりましょう。</p>
+            <a id="eduLinkMtn8" class="edu-more-link" href="https://www.police.pref.gunma.jp/28803.html" target="_blank" rel="noopener noreferrer">バックカントリーの ちゅうい（群馬県警）</a>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon">🍫</div>
+            <strong id="eduTitleMtn4">みずと たべもの・あたたかいふく</strong>
+            <p id="eduBodyMtn4">おおめに みずと チョコ、カッパと あたたかい ふくを もとう！</p>
+          </div>
+        </div>
+
+        <div class="mountain-gps-note">
+          <div class="edu-icon">📡</div>
+          <div>
+            <strong id="eduGpsTitle">そうなんよう GPSきき</strong>
+            <p id="eduGpsBody">やまで まよった ときに たすけを よべる GPSききも あります。まえもって そなえておくと、もっと あんしんです。</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- PWA（スマホ画面へのアイコン追加）案内セクション -->
+      <section class="pwa-install-section">
+        <h4 id="pwaNoticeTitle">📱 スマホの がめんに あぷりを おく ほうほう (PWA)</h4>
+        <p id="pwaNoticeDesc">このあぷりは スマホの ホームがめんに アイコンを つくることができます。</p>
+        <ul class="pwa-steps-list">
+          <li id="pwaStepiPhone"><strong>iPhone (Safari):</strong> がめんしたの 「共有ボタン（しかくと矢印）」を おして 「ホーム画面に追加」を えらびます。</li>
+          <li id="pwaStepAndroid"><strong>Android (Chrome):</strong> みぎうえの 「３つのてん（メニュー）」を おして 「ホーム画面に追加」 または 「アプリをインストール」を えらびます。</li>
+        </ul>
+      </section>
+
+    </section>
+
+    <!-- ========== 画面2: 緊急詳細アクション画面 ========== -->
+    <section id="viewDetail" class="view-section hidden">
+      <!-- 戻るボタン -->
+      <div class="nav-bar">
+        <button type="button" id="btnBackToHome" class="btn-back">
+          ⬅️ <span id="btnBackText">もどる</span>
+        </button>
+      </div>
+
+      <!-- 選択されたカテゴリータイトル -->
+      <div class="detail-header-card" id="detailHeaderCard">
+        <h2 id="detailCategoryTitle">うみ・かわで ながされた</h2>
+        <button type="button" id="btnSpeechGuide" class="speech-btn">
+          🔊 <span id="speechBtnText">おんせいでおしえる</span>
+        </button>
+      </div>
+
+      <!-- 応急指示ガイダンス（文字＋イラスト） -->
+      <div class="guide-box" id="guideBox">
+        <h3 id="guideHeading">💡 まず やること</h3>
+        <p id="guideContentText" class="guide-text">
+          1. まず うくものを つかもう！<br>
+          2. スマホを ぬらさないように しよう！
+        </p>
+      </div>
+
+      <!-- 電話発信アクション -->
+      <div class="action-card action-call">
+        <h3 id="callHeading">📞 でんわを かける</h3>
+        <p class="action-desc" id="callDesc">ボタンを おすと でんわあぷりが ひらきます（はっしんは しゅどうで おこないます）</p>
+        <p id="callUseNotice" class="call-use-notice">本当に たすけが ひつような ときだけ でんわしてね。</p>
+        <div class="call-buttons-grid">
+          <button type="button" id="btnExecuteCall" class="btn-call-huge">
+            <span class="icon-phone">📞</span>
+            <span id="callButtonNumberText">118 に でんわ</span>
+          </button>
+          <button type="button" id="btnExecuteCallSub" class="btn-call-huge btn-call-sub hidden">
+            <span class="icon-phone">📞</span>
+            <span id="callButtonSubNumberText">119 に でんわ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SOSメッセージ・位置情報のシェア／送信エリア -->
+      <div class="action-card action-send">
+        <h3 id="sendHeading">✉️ かぞくや 友だちに たすけを もとめる</h3>
+        <p class="action-desc" id="sendDesc">いまの ばしょと たすけを もとめる メッセージを LINEやメールでおくります</p>
+
+        <div class="sos-share-buttons">
+          <button type="button" id="btnCopySos" class="btn-copy-huge">
+            <span>📋</span>
+            <span id="btnCopySosText">メッセージと いまの いちを コピー</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- GPS位置情報・Plus Code表示エリア -->
+      <div class="action-card action-location">
+        <div class="location-header">
+          <h3 id="locationHeading">📍 いまの いち（GPS）</h3>
+          <p id="locationAccuracyNotice" class="location-accuracy-notice">※ GPSで しらべた だいたいの いちです。GPSの せいどや しらべた じかんによって、じっさいの いちと すこし ずれる ばあいが あります。</p>
+          <button type="button" id="btnRefreshGps" class="refresh-gps-btn">
+            🔄 <span id="refreshGpsText">いまの いちに こうしん</span>
+          </button>
+        </div>
+
+        <div id="locationStatus" class="location-status">
+          <span id="gpsLoadingText">GPSで いちを さがしています...</span>
+        </div>
+
+        <div id="locationResultBox" class="location-result-box hidden">
+          <!-- Plus Code 解説カード -->
+          <div class="pluscode-info-box">
+            💡 <strong id="plusCodeExplanationTitle">ばしょを しらべる きごう（ぷらすこーど）とは？</strong>
+            <p id="plusCodeExplanationBody">
+              グーグルマップで ばしょを しらべる きごう（ぷらすこーど）です。<br>
+              この きごうを グーグルマップで けんさくすると、ばしょを とくていできます。<br>
+              でんわでは「グーグルマップで ばしょを しらべる きごう（ぷらすこーど）は、つぎの とおりです」と いって、したの よみかたを つたえてね！
+            </p>
+          </div>
+
+          <div class="loc-item">
+            <span class="loc-label" id="labelCoordinates">いどと けいど:</span>
+            <strong id="valCoordinates" class="loc-val">---</strong>
+          </div>
+
+          <div class="loc-item">
+            <span class="loc-label" id="labelPlusCode">ばしょを しらべる きごう（ぷらすこーど・ぜんぶ）:</span>
+            <strong id="valPlusCode" class="loc-val highlight">---</strong>
+          </div>
+
+          <div class="loc-item phonetics-box">
+            <span class="loc-label" id="labelPhonetics">でんわで つたえやすい よみかた（えいご・すうじ）:</span>
+            <div id="valPhonetics" class="phonetics-val">---</div>
+          </div>
+
+          <div class="loc-item">
+            <span class="loc-label" id="labelMapUrl">グーグルマップの りんく（2つの ほうほう）:</span>
+            <div class="map-links-container">
+              <a href="#" id="valMapUrl" target="_blank" rel="noopener" class="map-link">いど・けいど の りんく</a>
+              <a href="#" id="valMapPlusCodeUrl" target="_blank" rel="noopener" class="map-link map-link-pluscode">ばしょを しらべる きごう（ぷらすこーど）の りんく</a>
+            </div>
+            <small id="mapLinksNotice" class="map-links-notice">※どちらの りんくも おなじ ばしょを しめしています</small>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========== 画面3: 生活・お金・困りごとの相談リンク集 ========== -->
+    <section id="viewSupport" class="view-section hidden">
+      <div class="nav-bar">
+        <button type="button" id="btnBackToSupport" class="btn-back">
+          ⬅️ <span id="supportBackText">もどる</span>
+        </button>
+      </div>
+
+      <div class="section-title-box">
+        <h2 id="supportPageTitle">📞 せいかつ・おかね・お困りごとの そうだん</h2>
+        <p class="sub-lead" id="supportPageIntro">ひとりで かかえこまず、なやみに あった そうだんさきを えらんでください。でんわと Webサイトから そうだんできます。</p>
+      </div>
+
+      <div class="support-notice-card" id="supportNotice">緊急の危険があるときは、このページではなく 110・119・118 に電話してください。</div>
+
+      <div class="support-links-list">
+        <article class="support-link-card">
+          <div class="support-link-icon">🏠</div>
+          <div class="support-link-content">
+            <h3 id="supportLivingTitle">生活全般・住まい・仕事・家計</h3>
+            <p id="supportLivingDesc">生活に困っているとき、地域の相談窓口や支援制度を探します。</p>
+            <a class="support-web-link" href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000059425.html" target="_blank" rel="noopener noreferrer"><span id="supportLivingWebText">Webサイトを見る</span> ↗</a>
+          </div>
+        </article>
+
+        <article class="support-link-card support-mental-card">
+          <div class="support-link-icon">💚</div>
+          <div class="support-link-content">
+            <h3 id="supportMentalTitle">こころの そうだん・ほかの そうだんさき</h3>
+            <p id="supportMentalDesc">いのちの でんわ：0120-783-556（まいにち 16:00-21:00、まいつき10かは あさ8:00から よくじつ あさ8:00まで）。IPでんわは 03-6634-7830（つうわりょうが かかります）。0570-783-556は あさ10:00から よる10:00までです。よりそいホットライン：0120-279-338（24じかん）。いのちSOS：0120-061-338（24じかん 365にち）。24じかん こどもSOSダイヤル：0120-0-78310（24じかん）。※ でんわの うけつけじかん、つながりやすさ、つうわりょうは かわる ばあいが あります。かけるまえに こうしきサイトで かくにんしてください。</p>
+          </div>
+        </article>
+
+        <article class="support-link-card support-welfare-card" data-lang-only="ja">
+          <div class="support-icon">🏠</div>
+          <div class="support-link-content">
+            <h3 id="supportWelfareTitle">せいかつほごの そうだん</h3>
+            <p id="supportWelfareDesc">せいかつに こまっているときは、まず すんでいる ちいきの ふくしじむしょに そうだんしてください。日本共産党（にほんきょうさんとう）の ちほうぎいんなど、せいかつほごの そうだんに のってくれる ひとに そうだんすると、しんせいの しかたを おしえてもらったり、やくしょへの そうだんに つきそってもらえる ばあいがあります。しんせいが とおるかどうかは、せいかつの じょうきょうや きまりで きまります。この あぷりの さくしゃは、日本共産党を しじしている わけでは ありません。</p>
+            <div class="support-actions">
+              <a class="support-web-link" href="https://www.jcp.or.jp/" target="_blank" rel="noopener noreferrer"><span id="supportWelfareJcpSiteText">日本共産党 公式サイト（地方組織を探す）</span> ↗</a>
+              <a class="support-web-link" href="https://www.google.com/search?q=%E7%94%9F%E6%B4%BB%E4%BF%9D%E8%AD%B7+%E5%85%B1%E7%94%A3%E5%85%9A+%E4%BB%98%E3%81%8D%E6%B7%BB%E3%81%84" target="_blank" rel="noopener noreferrer"><span id="supportWelfareJcpSearchText">「生活保護 共産党 付き添い」で検索 ↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="support-link-card" data-lang-only="en" style="display:none">
+          <div class="support-icon">🌏</div>
+          <div class="support-link-content">
+            <h3 id="supportForeignersTitle">Help for Foreigners in Japan</h3>
+            <p id="supportForeignersDesc">If you are a foreign resident or visitor in Japan and need help with daily life, health, legal matters or emergencies, the following services provide multilingual support.</p>
+            <div class="support-actions">
+              <a class="support-call-link" href="tel:0120461997"><span id="supportJhelpCallText">Call Japan Helpline</span> 0120-461-997</a>
+              <a class="support-web-link" href="https://jhelp.com/" target="_blank" rel="noopener noreferrer"><span id="supportJhelpWebText">Japan Helpline website</span> ↗</a>
+            </div>
+            <p id="supportJhelpNote" style="font-size:0.8rem;color:#94a3b8;margin-top:6px;">Japan Helpline: 24-hour, multilingual support for foreigners in Japan. Free call from landline / mobile.</p>
+          </div>
+        </article>
+
+        <article class="support-link-card" data-lang-only="en" style="display:none">
+          <div class="support-icon">🏥</div>
+          <div class="support-link-content">
+            <h3 id="supportAmdaTitle">Multilingual Medical Consultation (AMDA)</h3>
+            <p id="supportAmdaDesc">AMDA International Medical Information Center provides multilingual medical consultation by phone. If you have a health concern but cannot communicate in Japanese, this service can help.</p>
+            <div class="support-actions">
+              <a class="support-web-link" href="https://amda-imic.com/" target="_blank" rel="noopener noreferrer"><span id="supportAmdaWebText">AMDA website (hours &amp; numbers)</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="support-link-card">
+          <div class="support-icon">📞</div>
+          <div class="support-link-content">
+            <h3 id="supportYorisoiTitle">よりそいホットライン</h3>
+            <p id="supportYorisoiDesc">暮らしの困りごとや、話を聞いてほしいときの相談窓口です。</p>
+            <div class="support-actions">
+              <a class="support-call-link" href="tel:0120279338"><span id="supportYorisoiCallText">電話する</span> 0120-279-338</a>
+              <a class="support-web-link" href="https://www.since2011.net/yorisoi/" target="_blank" rel="noopener noreferrer"><span id="supportYorisoiWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="support-link-card">
+          <div class="support-link-icon">🛒</div>
+          <div class="support-link-content">
+            <h3 id="supportConsumerTitle">さぎ・あくとくしょうほうの そうだん（188）</h3>
+            <p id="supportConsumerDesc">悪質商法・契約・買い物などのトラブルを相談できます。</p>
+            <p id="supportConsumerFraudGuide" class="support-fraud-guidance">ぎんこうに おかねを ふりこんだ さぎの ときは、まず ふりこみに つかった じぶんの ぎんこうへ すぐに でんわして、「さぎで おかねを ふりこみました」と つたえよう。わかれば ふりこみさきの ぎんこうにも でんわしよう。けいさつにも できるだけ すぐ れんらくしてね。きんきゅうなら 110ばん、そうでなければ ちかくの けいさつしょか #9110へ。ふりこみの あかしや メッセージなどは けさずに のこそう。</p>
+            <div class="support-actions">
+              <a class="support-call-link" href="tel:188"><span id="supportConsumerCallText">電話する</span> 188</a>
+              <a class="support-web-link" href="https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/" target="_blank" rel="noopener noreferrer"><span id="supportConsumerWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="support-link-card">
+          <div class="support-link-icon">⚖️</div>
+          <div class="support-link-content">
+            <h3 id="supportLegalTitle">法テラス（法律相談）</h3>
+            <p id="supportLegalDesc">借金・消費者被害・家族や住まいなど、法的な困りごとを相談できます。</p>
+            <div class="support-actions">
+              <a class="support-call-link" href="tel:0570078374"><span id="supportLegalCallText">電話する</span> 0570-078374</a>
+              <a class="support-web-link" href="https://www.houterasu.or.jp/" target="_blank" rel="noopener noreferrer"><span id="supportLegalWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 画面4: お役立ち あんぜん リンク集（ドラフト） ========== -->
+    <section id="viewSafetyLinks" class="view-section hidden">
+      <div class="nav-bar">
+        <button type="button" id="btnBackFromSafetyLinks" class="btn-back">
+          ⬅️ <span id="safetyLinksBackText">もどる</span>
+        </button>
+      </div>
+
+      <div class="section-title-box">
+        <h2 id="safetyLinksPageTitle">🔗 お役立ち あんぜん リンク集</h2>
+        <p class="sub-lead" id="safetyLinksPageIntro">事故や災害を防ぐための情報や、いざというときに役立つ公式リンク集です。</p>
+      </div>
+
+      <div class="safety-category-group">
+        <h3 class="safety-category-title" id="catTitleWater">🌊 海・川・水辺のあんぜん</h3>
+        <div class="support-links-list">
+          <article class="support-link-card">
+            <div class="support-link-icon">🦺</div>
+            <div class="support-link-content">
+              <h4 id="linkWater1Title">ウォーターセーフティガイド（海上保安庁）</h4>
+              <p id="linkWater1Desc">ライフジャケットの正しい着用法や水難事故防止の基本情報。</p>
+              <a class="support-web-link" href="https://www6.kaiho.mlit.go.jp/watersafety/" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🌊</div>
+            <div class="support-link-content">
+              <h4 id="linkWater2Title">離岸流（りがんりゅう）の危険性と対策</h4>
+              <p id="linkWater2Desc">沖に流されたときの対処法と流速の仕組みの解説。</p>
+              <a class="support-web-link" href="https://www6.kaiho.mlit.go.jp/watersafety/swimming/02_attention/index.html" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🚣</div>
+            <div class="support-link-content">
+              <h4 id="linkWater3Title">川の防災情報（国土交通省）</h4>
+              <p id="linkWater3Desc">全国の河川の水位・雨量情報・ライブカメラ映像。</p>
+              <a class="support-web-link" href="https://www.river.go.jp/" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="safety-category-group">
+        <h3 class="safety-category-title" id="catTitleMountain">⛰️ 山・登山・雪山のあんぜん</h3>
+        <div class="support-links-list">
+          <article class="support-link-card">
+            <div class="support-link-icon">📄</div>
+            <div class="support-link-content">
+              <h4 id="linkMountain1Title">登山計画書・登山ポスト案内（警察庁）</h4>
+              <p id="linkMountain1Desc">各都道府県警の登山届の提出先や山岳遭難防止対策。</p>
+              <a class="support-web-link" href="https://www.npa.go.jp/publications/statistics/safetylife/sounan.html" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">⛷️</div>
+            <div class="support-link-content">
+              <h4 id="linkMountain2Title">バックカントリー事故防止ガイド</h4>
+              <p id="linkMountain2Desc">コース外滑走の危険性と雪崩安全情報の確認方法。</p>
+              <a class="support-web-link" href="https://www.police.pref.gunma.jp/28803.html" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🐻</div>
+            <div class="support-link-content">
+              <h4 id="linkMountain3Title">クマ類の出没対応マニュアル（環境省）</h4>
+              <p id="linkMountain3Desc">クマに出会わないための予防策と万一の遭遇時の行動指針。</p>
+              <a class="support-web-link" href="https://www.env.go.jp/nature/choju/effort/effort12/effort12.html" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="safety-category-group">
+        <h3 class="safety-category-title" id="catTitleDisaster">🌪️ 防災・気象・地震情報</h3>
+        <div class="support-links-list">
+          <article class="support-link-card">
+            <div class="support-link-icon">⚠️</div>
+            <div class="support-link-content">
+              <h4 id="linkDisaster1Title">気象庁 防災情報ポータル</h4>
+              <p id="linkDisaster1Desc">警報・注意報、雨雲レーダー、キキクル（危険度分布）。</p>
+              <a class="support-web-link" href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+          <article class="support-link-card">
+            <div class="support-link-icon">🏙️</div>
+            <div class="support-link-content">
+              <h4 id="linkDisaster2Title">東京防災（東京都）</h4>
+              <p id="linkDisaster2Desc">日頃の備え、発災時の対処法、避難生活のノウハウ集。</p>
+              <a class="support-web-link" href="https://www.bousai.metro.tokyo.lg.jp/bousai/1000026/index.html" target="_blank" rel="noopener noreferrer"><span class="btnWebText">Webサイトを見る</span> ↗</a>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🛏️</div>
+            <div class="support-link-content">
+              <h4 id="linkBedShelterTitle">防災ベッド・耐震シェルター</h4>
+              <p id="linkBedShelterDesc">家全体の耐震改修が難しい場合でも、就寝中の命を守る「防災ベッド」や部屋単位で補強する「耐震シェルター」の設置が有効です。自治体によっては補助金が出る場合もあります。</p>
+              <div class="support-actions">
+                <a class="support-web-link" href="https://www.google.com/search?q=%E9%98%B2%E7%81%BD%20%E3%83%99%E3%83%83%E3%83%89%20%E3%82%B7%E3%82%A7%E3%83%AB%E3%82%BF%E3%83%BC" target="_blank" rel="noopener noreferrer"><span id="linkBedShelterSearchText">「防災 ベッド シェルター」を検索</span> ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🗺️</div>
+            <div class="support-link-content">
+              <h4 id="linkHazardTitle">ハザードマップ（国交省・検索）</h4>
+              <p id="linkHazardDesc">地域の洪水・土砂災害・津波・高潮の危険度がひと目で分かります。命を守るため、土砂崩れや津波の危険がある地域からはなるべく安全な地域へ引っ越すことが大切です。</p>
+              <div class="support-actions">
+                <a class="support-web-link" href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener noreferrer"><span class="btnWebText">国交省ポータル</span> ↗</a>
+                <a class="support-web-link" href="https://www.google.com/search?q=%E3%83%8F%E3%82%B6%E3%83%BC%E3%83%89%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener noreferrer"><span id="linkHazardSearchText">Googleで検索</span> ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🏗️</div>
+            <div class="support-link-content">
+              <h4 id="linkQuakeRetrofitTitle">住宅の耐震補強・補助金制度</h4>
+              <p id="linkQuakeRetrofitDesc">地震による倒壊を防ぐため、多くの自治体で木造住宅などの耐震診断・耐震改修工事への補助金が用意されています。お住まいの自治体窓口や検索で確認してみましょう。</p>
+              <div class="support-actions">
+                <a class="support-web-link" href="https://www.google.com/search?q=%E8%80%90%E9%9C%87%E8%A3%9C%E5%BC%B7%20%E8%A3%9C%E5%8A%A9%E9%87%91" target="_blank" rel="noopener noreferrer"><span id="linkQuakeSearchText">「耐震補強 補助金」を検索</span> ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🚗</div>
+            <div class="support-link-content">
+              <h4 id="linkCarFloodTitle">冠水道路・車の水没危険と脱出法</h4>
+              <p id="linkCarFloodDesc">大雨時に冠水道路（アンダーパス等）へ入るとエンジンが停止し水没死するリスクがあります。水圧でドアが開かなくなるため、水位が低いうちに窓から脱出するか、脱出用ハンマーを備えておきましょう。</p>
+              <div class="support-actions">
+                <a class="support-web-link" href="https://youtu.be/9hzVs0-V0kI" target="_blank" rel="noopener noreferrer"><span id="linkCarFloodVideoText">解説動画（YouTube）</span> ↗</a>
+                <a class="support-web-link" href="https://jaf.or.jp/common/safety-drive/car-learning/user-test/disaster" target="_blank" rel="noopener noreferrer"><span class="btnWebText">JAF水没・豪雨テスト</span> ↗</a>
+                <a class="support-web-link" href="https://jaf.or.jp/common/kuruma-qa/category-natural/subcategory-heavy_rain/faq238" target="_blank" rel="noopener noreferrer"><span class="btnWebText">JAF冠水浸水Q&amp;A</span> ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="support-link-card">
+            <div class="support-link-icon">🔌</div>
+            <div class="support-link-content">
+              <h4 id="linkNiteTitle">製品評価技術基盤機構（NITE）公式動画</h4>
+              <p id="linkNiteDesc">モバイルバッテリーの発火、家電製品の火災事故、カセットこんろの破裂など、身近な製品事故の再現映像や注意喚起動画（YouTube公式再生リスト）が確認できます。</p>
+              <div class="support-actions">
+                <a class="support-web-link" href="https://www.youtube.com/@nite_JAPAN/playlists" target="_blank" rel="noopener noreferrer"><span class="btnWebText">NITE公式動画（YouTube）</span> ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="safety-category-group">
+        <h3 class="safety-category-title" id="catTitleNightSafety">🌙 夜間・外出時の安全</h3>
+        <div class="support-links-list">
+          <article class="support-link-card">
+            <div class="support-link-icon">🌙</div>
+            <div class="support-link-content">
+              <h4 id="linkNightWalkTitle">夕方から夜間に出歩くときの注意</h4>
+              <p id="linkNightWalkDesc">夕方から夜間にかけて出歩く際の安全上の注意点を確認できます（YouTube動画）。</p>
+              <div class="support-actions">
+                <a class="support-web-link" href="https://youtu.be/4I8Ry7sdNkI" target="_blank" rel="noopener noreferrer"><span id="linkNightWalkVideo1Text">注意喚起動画①（YouTube）</span> ↗</a>
+                <a class="support-web-link" href="https://youtu.be/QbGVF2_y5ws" target="_blank" rel="noopener noreferrer"><span id="linkNightWalkVideo2Text">注意喚起動画②（YouTube）</span> ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- アプリフッター -->
+  <footer class="app-footer">
+      <p id="footerVersionText">Version 1.33.0</p>
+    <p id="footerNoticeText">Web Standard Pure PWA | GitHub Pages</p>
+    <p style="margin-top: 6px;">
+      <a href="https://forms.gle/QqsrhUgzWj8ms27BA" id="contactDevLink" class="contact-dev-link" target="_blank" rel="noopener noreferrer">📝 開発者に メッセージをおくる (Contact Developer)</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

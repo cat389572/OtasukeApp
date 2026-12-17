@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   Vanilla CSS - Universal Design & CUD High Contrast
+   ========================================================================== */
+
+:root {
+  /* CUD High Contrast Colors */
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card-hover: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #475569;
+  
+  /* Action Category Colors (CUD compliant) */
+  --color-sea: #0284c7;        /* Blue */
+  --color-sea-border: #38bdf8;
+  --color-police: #d97706;     /* Amber/Orange */
+  --color-police-border: #fbbf24;
+  --color-accident: #7c3aed;   /* Purple */
+  --color-accident-border: #a78bfa;
+  --color-fire: #dc2626;       /* Red */
+  --color-fire-border: #f87171;
+  --color-injury: #be123c;     /* Rose */
+  --color-injury-border: #fb7185;
+  --color-mountain: #16a34a;   /* Green */
+  --color-mountain-border: #4ade80;
+  
+  /* Interactive Elements */
+  --btn-primary: #2563eb;
+  --btn-primary-hover: #1d4ed8;
+  --accent-yellow: #f59e0b;
+  --accent-red: #ef4444;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App Header */
+.app-header {
+  background-color: #090d16;
+  border-bottom: 2px solid var(--border-color);
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+}
+
+.icon-sos {
+  font-size: 1.6rem;
+}
+
+.control-btn {
+  background-color: #334155;
+  color: #ffffff;
+  border: 2px solid #64748b;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.control-btn:hover, .control-btn:focus {
+  background-color: #475569;
+}
+
+/* Warning Banner */
+.test-banner {
+  background-color: var(--accent-yellow);
+  color: #000000;
+  font-weight: 800;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: 1rem;
+  margin-top: 8px;
+  border-radius: 6px;
+}
+
+/* Notices & Disclaimer */
+.notice-container {
+  max-width: 800px;
+  margin: 12px auto 0;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.disclaimer-card {
+  background-color: #1e1b4b;
+  border: 2px solid #6366f1;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.disclaimer-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a5b4fc;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.disclaimer-card p {
+  font-size: 0.9rem;
+  color: #e0e7ff;
+  line-height: 1.4;
+}
+
+.setup-notice-card {
+  background-color: #064e3b;
+  border: 2px solid #10b981;
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #a7f3d0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.mini-btn {
+  background-color: #10b981;
+  color: #000000;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+/* Main Container */
+.main-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+  flex: 1;
+  width: 100%;
+}
+
+.view-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section-title-box {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-title-box h2 {
+  font-size: 1.6rem;
+  color: #ffffff;
+}
+
+.sub-lead {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Emergency Grid Buttons */
+.emergency-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 600px) {
+  .emergency-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.emergency-card {
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  border: 3px solid transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  min-height: 90px;
+  width: 100%;
+}
+
+.emergency-card:active {
+  transform: scale(0.98);
+}
+
+.card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.svg-icon {
+  width: 36px;
+  height: 36px;
+  fill: #ffffff;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.primary-label {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.phone-tag {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 800;
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+/* Category Color Styling */
+.card-sea {
+  background-color: var(--color-sea);
+  border-color: var(--color-sea-border);
+}
+.card-river {
+  background-color: #0d9488;
+  border-color: #2dd4bf;
+}
+.card-police {
+  background-color: var(--color-police);
+  border-color: var(--color-police-border);
+}
+.card-accident {
+  background-color: var(--color-accident);
+  border-color: var(--color-accident-border);
+}
+.card-fire {
+  background-color: var(--color-fire);
+  border-color: var(--color-fire-border);
+}
+.card-injury {
+  background-color: var(--color-injury);
+  border-color: var(--color-injury-border);
+}
+.card-mountain {
+  background-color: var(--color-mountain);
+  border-color: var(--color-mountain-border);
+}
+
+/* Sub Services */
+.sub-services-container {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.sub-heading {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.sub-services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 500px) {
+  .sub-services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sub-card {
+  background-color: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #ffffff;
+  text-align: left;
+  min-height: 60px;
+}
+
+.sub-card:hover {
+  background-color: #1e293b;
+  border-color: #64748b;
+}
+
+.sub-icon {
+  font-size: 1.6rem;
+}
+
+.sub-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sub-text strong {
+  font-size: 1rem;
+}
+
+.sub-text small {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Safety Education */
+.safety-education-section {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.edu-card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 600px) {
+  .edu-card-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.edu-card {
+  background-color: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.edu-icon {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.edu-card strong {
+  display: block;
+  font-size: 1rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.edu-card p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+/* 必須念押し強調カード */
+.edu-card--urgent {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35);
+}
+
+.edu-card--urgent strong {
+  color: #fca5a5;
+}
+
+.edu-card-must-badge {
+  display: inline-block;
+  background-color: #dc2626;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 2px 12px;
+  border-radius: 99px;
+  margin: 4px auto 6px;
+}
+
+.external-links-box {
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+
+.ext-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ext-links-list li a {
+  color: #38bdf8;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.ext-links-list li a:hover {
+  text-decoration: underline;
+}
+
+
+
+/* View Detail Page */
+.nav-bar {
+  margin-bottom: 8px;
+}
+
+.btn-back {
+  background-color: #334155;
+  color: #ffffff;
+  border: 2px solid #64748b;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.detail-header-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.detail-header-card h2 {
+  font-size: 1.4rem;
+  color: #ffffff;
+}
+
+.speech-btn {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: 2px solid #38bdf8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.speech-btn.is-speaking {
+  background-color: #16a34a;
+  border-color: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+}
+
+.guide-box {
+  background-color: #1e1b4b;
+  border: 3px solid #6366f1;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.guide-box h3 {
+  color: #a5b4fc;
+  margin-bottom: 8px;
+}
+
+.guide-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.action-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.action-card h3 {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.action-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.call-buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Call Button (Huge) */
+.btn-call-huge {
+  width: 100%;
+  background-color: #dc2626;
+  border: 3px solid #f87171;
+  border-radius: 14px;
+  padding: 20px;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 72px;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+}
+
+.btn-call-huge.btn-call-sub {
+  background-color: #d97706;
+  border-color: #fbbf24;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+}
+
+/* カテゴリ別 通話ボタン色 (トップ画面のカードカラーに一致させる) */
+.btn-call-huge.btn-call-sea {
+  background-color: #0284c7;   /* 海 - Blue */
+  border-color: #38bdf8;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+}
+.btn-call-huge.btn-call-river {
+  background-color: #0d9488;   /* 川・いけ - Teal */
+  border-color: #2dd4bf;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+}
+.btn-call-huge.btn-call-fire {
+  background-color: #dc2626;   /* しょうぼう - Red (デフォルトと同色) */
+  border-color: #f87171;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+}
+.btn-call-huge.btn-call-police {
+  background-color: #d97706;   /* けいさつ - Amber */
+  border-color: #fbbf24;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);
+}
+.btn-call-huge.btn-call-mountain {
+  background-color: #16a34a;   /* やま - Green */
+  border-color: #4ade80;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+}
+
+.btn-call-huge:active {
+  transform: scale(0.98);
+}
+
+/* Location Card */
+.location-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.location-accuracy-notice {
+  flex: 1;
+  margin: 0;
+  color: #fbbf24;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.refresh-gps-btn {
+  background-color: #059669;
+  color: #ffffff;
+  border: 2px solid #34d399;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.location-status {
+  font-size: 1rem;
+  color: #f59e0b;
+  font-weight: 700;
+  padding: 8px 0;
+}
+
+.location-result-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #0f172a;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.loc-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loc-label {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.loc-val {
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.loc-val.highlight {
+  color: #38bdf8;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.phonetics-box {
+  background-color: #1e293b;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+}
+
+.phonetics-val {
+  color: #facc15;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.map-link {
+  color: #38bdf8;
+  word-break: break-all;
+  font-weight: 700;
+}
+
+/* SOS Message Share & Copy Buttons */
+.sos-share-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-share-huge,
+.btn-copy-huge {
+  width: 100%;
+  border-radius: 12px;
+  padding: 16px;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 58px;
+  transition: all 0.15s ease;
+}
+
+.btn-share-huge {
+  background-color: #0284c7;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
+}
+
+.btn-share-huge:hover {
+  background-color: #0369a1;
+  filter: brightness(1.1);
+}
+
+.btn-copy-huge {
+  background-color: #334155;
+  border: 2px solid #64748b;
+}
+
+.btn-copy-huge:hover {
+  background-color: #475569;
+  border-color: #94a3b8;
+}
+
+.btn-share-huge:active,
+.btn-copy-huge:active {
+  transform: scale(0.98);
+}
+
+/* ひらがな配慮バナー */
+.hiragana-notice-card {
+  background-color: #064e3b;
+  border: 2px solid #10b981;
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: #a7f3d0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Plus Code 解説ボックス */
+.pluscode-info-box {
+  background-color: #1e1b4b;
+  border: 2px solid #6366f1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #e0e7ff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+.pluscode-info-box strong {
+  color: #a5b4fc;
+}
+
+/* Google Maps 2種リンク容器 */
+.map-links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.map-link-pluscode {
+  color: #facc15;
+}
+.map-links-notice {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+/* PWA (ホーム画面追加) セクション */
+.pwa-install-section {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 10px;
+}
+.pwa-install-section h4 {
+  color: #38bdf8;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+.pwa-install-section p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+.pwa-steps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 4px;
+}
+.pwa-steps-list li {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  color: #e2e8f0;
+}
+
+/* App Footer */
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+
+.contact-dev-link {
+  color: #38bdf8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-dev-link:hover {
+  text-decoration: underline;
+}
+
+
+/* Support links page */
+.support-notice-card {
+  background-color: #3f2a08;
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #fde68a;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.support-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.support-link-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.support-link-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #334155;
+  font-size: 1.5rem;
+}
+
+.support-link-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.support-link-content h3 {
+  color: #ffffff;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.support-link-content p {
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.support-call-link,
+.support-web-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.support-call-link {
+  background: #b91c1c;
+  border: 2px solid #f87171;
+  color: #ffffff;
+}
+
+.support-web-link {
+  background: #1d4ed8;
+  border: 2px solid #60a5fa;
+  color: #ffffff;
+}
+
+.support-call-link:hover,
+.support-call-link:focus,
+.support-web-link:hover,
+.support-web-link:focus {
+  filter: brightness(1.15);
+}
+
+.edu-body-multiline {
+  white-space: pre-line;
+}
+
+@media (max-width: 480px) {
+  .support-link-card {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .support-link-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    font-size: 1.25rem;
+  }
+
+  .support-call-link,
+  .support-web-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+.prank-call-notice {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(165, 180, 252, 0.5);
+  color: #fef3c7;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.call-use-notice {
+  margin: 8px 0 12px;
+  padding: 9px 12px;
+  background: rgba(127, 29, 29, 0.5);
+  border-left: 4px solid #f87171;
+  border-radius: 5px;
+  color: #fee2e2;
+  font-weight: 800;
+}
+
+
+.edu-body-multiline {
+  white-space: pre-line;
+}
+
+.edu-more-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #93c5fd;
+  font-weight: 800;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.edu-more-link:hover,
+.edu-more-link:focus {
+  color: #dbeafe;
+}
+
+/* Sub Card Highlight for Safety Links */
+.sub-card-highlight {
+  background: linear-gradient(135deg, #1e293b 0%, #0f2744 100%);
+  border-color: #38bdf8;
+}
+
+.sub-card-highlight:hover {
+  background: linear-gradient(135deg, #334155 0%, #1e3a5f 100%);
+  border-color: #7dd3fc;
+}
+
+.ext-links-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.mini-link-btn {
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-link-btn:hover {
+  background: #0369a1;
+  filter: brightness(1.1);
+}
+
+.safety-category-group {
+  margin-top: 14px;
+}
+
+.safety-category-title {
+  color: #38bdf8;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #334155;
+}
+
+
+/* 山岳安全教育：遭難時用GPSの独立案内 */
+.mountain-gps-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px;
+  background: #172554;
+  border: 3px solid #60a5fa;
+  border-radius: 12px;
+  color: #eff6ff;
+}
+
+.mountain-gps-note .edu-icon {
+  flex: 0 0 auto;
+}
+
+.mountain-gps-note strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #bfdbfe;
+  font-size: 1.05rem;
+}
+
+.mountain-gps-note p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .mountain-gps-note {
+    gap: 10px;
+    padding: 13px;
+  }
+}
+
+
+/* 詐欺相談ボタンの初動案内 */
+.sub-card-advice {
+  display: block;
+  margin-top: 6px;
+  color: #fef08a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* 「禁止」文字強調バッジ */
+.kanji-prohibit-badge {
+  display: inline-block;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 2px solid #fecaca;
+  margin: 6px 0;
+  letter-spacing: 2px;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
+}

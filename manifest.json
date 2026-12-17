@@ -1,0 +1,21 @@
+{
+  "name": "おたすけアプリ α版 (Emergency Assist Alpha)",
+  "short_name": "おたすけ",
+  "description": "きんきゅう時の たすけを よぶ アプリ (Emergency Help App)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121824",
+  "theme_color": "#d93838",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
