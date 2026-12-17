@@ -599,7 +599,7 @@ const state = {
     mapPlusCodeUrl: null,
     error: null
   },
-  version: '1.38.0'
+  version: '1.39.0'
 };
 
 
