@@ -658,6 +658,10 @@ async function checkAppVersion() {
     const res = await fetch('version.json?t=' + Date.now());
     const data = await res.json();
     if (data.version && data.version !== state.version) {
+      if (sessionStorage.getItem('reloaded_version') === data.version) {
+        return;
+      }
+      sessionStorage.setItem('reloaded_version', data.version);
       console.log(`New version detected: ${data.version}`);
       // キャッシュクリアしてリロードを促す
       if ('serviceWorker' in navigator) {
