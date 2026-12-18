@@ -283,6 +283,28 @@ const I18N_TEXTS = {
     linkNightWalkVideo1Text: "注意喚起動画①（YouTube）",
     linkNightWalkVideo2Text: "注意喚起動画②（YouTube）",
     hashDialNotice: "※Rakuten Link 等の通話アプリでは「#」が消える場合があります。その際は標準の電話アプリから「#」を付けて発信してください。",
+    safetyLinksBackText: "もどる",
+    safetyLinksPageTitle: "🔗 お役立ち あんぜん リンク集",
+    safetyLinksPageIntro: "事故や災害を防ぐための情報や、いざというときに役立つ公式リンク集です。",
+    catTitleWater: "🌊 海・川・水辺のあんぜん",
+    linkWater1Title: "ウォーターセーフティガイド（海上保安庁）",
+    linkWater1Desc: "ライフジャケットの正しい着用法や水難事故防止の基本情報。",
+    linkWater2Title: "離岸流（りがんりゅう）の危険性と対策",
+    linkWater2Desc: "沖に流されたときの対処法と流速の仕組みの解説。",
+    linkWater3Title: "川の防災情報（国土交通省）",
+    linkWater3Desc: "全国の河川の水位・雨量情報・ライブカメラ映像。",
+    catTitleMountain: "⛰️ 山・登山・雪山のあんぜん",
+    linkMountain1Title: "登山計画書・登山ポスト案内（警察庁）",
+    linkMountain1Desc: "各都道府県警の登山届の提出先や山岳遭難防止対策。",
+    linkMountain2Title: "バックカントリー事故防止ガイド",
+    linkMountain2Desc: "コース外滑走の危険性と雪崩安全情報の確認方法。",
+    linkMountain3Title: "クマ類の出没対応マニュアル（環境省）",
+    linkMountain3Desc: "クマに出会わないための予防策と万一の遭遇時の行動指針。",
+    catTitleDisaster: "🌪️ 防災・気象・地震情報",
+    linkDisaster1Title: "気象庁 防災情報ポータル",
+    linkDisaster1Desc: "警報・注意報、雨雲レーダー、キキクル（危険度分布）。",
+    linkDisaster2Title: "東京防災（東京都）",
+    linkDisaster2Desc: "日頃の備え、発災時の対処法、避難生活のノウハウ集。",
     linkBedShelterTitle: "防災ベッド・耐震シェルター",
     linkBedShelterDesc: "地震で天井が崩落しても命を守る「防災ベッド」や「耐震シェルター」があります。寝室に設置することで、就寝中の地震から身を守る効果が期待できます。",
     linkBedShelterSearchText: "「防災 ベッド シェルター」を検索 ↗",
@@ -599,7 +621,7 @@ const state = {
     mapPlusCodeUrl: null,
     error: null
   },
-  version: '1.39.0'
+  version: '1.40.0'
 };
 
 
